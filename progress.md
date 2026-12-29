@@ -76,7 +76,7 @@ If steps 3 or 4 fail:
 - **Wrong letters:** data, clock and latch wires mixed up, or a button on the wrong output.
 - **Random letters:** loose GND or capacitors too small.
 
-In the logging build, `Failed to set output 0 to 0: -11` on a key press is expected. ZMK cannot write to a 595 from an interrupt. The next scan corrects it, which is why press debounce must not be set to 0.
+The firmware checks the keys every 10 ms (`CONFIG_ZMK_KSCAN_MATRIX_POLLING=y` in `config/wingman_proto.conf`). Without it, each key press logged `Failed to set output 0 to 0: -11`, because ZMK cannot write to a 595 from an interrupt ([ZMK issue #2945](https://github.com/zmkfirmware/zmk/issues/2945)). If that message returns, check that the setting is still there. Polling uses more power when idle, so revisit it before running on battery.
 
 ### Versions
 

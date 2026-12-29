@@ -1,0 +1,54 @@
+#include <dt-bindings/zmk/matrix_transform.h>
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+        zmk,physical-layout = &physical_layout0;
+    };
+
+    physical_layout0: physical_layout_0 {
+        compatible = "zmk,physical-layout";
+        display-name = "Four test keys";
+        transform = <&default_transform>;
+    };
+
+    default_transform: keymap_transform_0 {
+        compatible = "zmk,matrix-transform";
+        columns = <4>;
+        rows = <1>;
+        map = <RC(0,0) RC(0,1) RC(0,2) RC(0,3)>;
+    };
+
+    kscan0: kscan {
+        compatible = "zmk,kscan-gpio-matrix";
+        wakeup-source;
+        diode-direction = "col2row";
+
+        /* All four diode cathodes (striped ends) join at D0 */
+        row-gpios = <&xiao_d 0 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+
+        /* &shifter 0-7 = first chip QA-QH, 8-15 = second chip QA-QH */
+        col-gpios
+            = <&shifter 1 GPIO_ACTIVE_HIGH>     /* key 1: first 595,  QB (pin 1) */
+            , <&shifter 2 GPIO_ACTIVE_HIGH>     /* key 2: first 595,  QC (pin 2) */
+            , <&shifter 9 GPIO_ACTIVE_HIGH>     /* key 3: second 595, QB (pin 1) */
+            , <&shifter 10 GPIO_ACTIVE_HIGH>    /* key 4: second 595, QC (pin 2) */
+            ;
+    };
+};
+
+/* Board defaults: D8 = clock (595 pin 11), D10 = data (first 595 pin 14), D9 = MISO (unused) */
+&xiao_spi {
+    status = "okay";
+    cs-gpios = <&xiao_d 3 GPIO_ACTIVE_LOW>;     /* latch: pin 12 on both 595s */
+
+    shifter: 595@0 {
+        compatible = "zmk,gpio-595";
+        status = "okay";
+        reg = <0>;
+        gpio-controller;
+        #gpio-cells = <2>;
+        spi-max-frequency = <1000000>;
+        ngpios = <16>;                          /* two chained chips */
+    };
+};

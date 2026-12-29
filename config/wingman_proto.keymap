@@ -1,0 +1,18 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            /*
+             * >>> CHANGE KEYS HERE <<<
+             * Order: key 1, key 2, key 3, key 4.
+             * Key names: https://zmk.dev/docs/keymaps/list-of-keycodes
+             * Example: &kp ENTER, &kp N1 (number 1), &kp LC(C) (Ctrl+C)
+             */
+            bindings = <&kp A  &kp B  &kp C  &kp D>;
+        };
+    };
+};

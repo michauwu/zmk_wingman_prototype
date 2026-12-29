@@ -1,0 +1,16 @@
+# Each entry becomes one .uf2 file in the "firmware" artifact on GitHub Actions.
+---
+include:
+  # Normal firmware
+  - board: seeeduino_xiao_ble
+    shield: wingman_proto
+    artifact-name: wingman_proto
+  # Same firmware, plus log output over USB serial. For fault finding only.
+  - board: seeeduino_xiao_ble
+    shield: wingman_proto
+    snippet: zmk-usb-logging
+    artifact-name: wingman_proto_logging
+  # Clears stored settings (Bluetooth pairings etc.). Flash once, then flash wingman_proto.
+  - board: seeeduino_xiao_ble
+    shield: settings_reset
+    artifact-name: settings_reset

@@ -1,0 +1,10 @@
+if SHIELD_WINGMAN_PROTO
+
+config ZMK_KEYBOARD_NAME
+    default "Wingman Proto"
+
+# The 74HC595 shift registers are driven over SPI
+config SPI
+    default y
+
+endif
